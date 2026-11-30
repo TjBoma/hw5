@@ -5,6 +5,7 @@
 #pragma once
 
 #include <vector>
+#include <unordered_map>
 
 #include "mothership.h"
 
@@ -13,11 +14,14 @@ class SeafloorSurvey
 public:
   void recordDebris(Location location);
   int getSignalStrength(Location location) const;
+  explicit SeafloorSurvey(int robotCount) : n(robotCount) {}
 
-  // bool hasDebris() const; // EXAMPLE
+
 
 private:
-  std::vector<Location> debrisLocations; // TOY APPROACH
+  std::vector<Location> debrisLocations; 
+  int n;
+  std::unordered_map<int, std::vector<int>> debris;
+  int count(int robot, int low, int high) const;
 
-  // int discoveriesRecorded = 0; // EXAMPLE
 };
